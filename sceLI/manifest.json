@@ -1,0 +1,556 @@
+{
+  "package": "sceLI",
+  "version": "0.99.1",
+  "biocjobs": "1.0",
+  "jobs": [
+    {
+      "name": "choose-rna-hvgs-se",
+      "title": "choose-rna-hvgs-se",
+      "description": "Longer description of what this job computes, shown to users of the generated wrappers. Two to four sentences.\n",
+      "version": "0.1.0",
+      "script": "scripts/choose-rna-hvgs-se.R",
+      "inputs": [
+        {
+          "name": "infile",
+          "format": "h5ad",
+          "label": "Short UI label",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outfile",
+          "format": "txt",
+          "label": "Short UI label"
+        }
+      ],
+      "options": [],
+      "resources": {
+        "cpus": 1,
+        "memory_gb": 4,
+        "disk_gb": 10
+      },
+      "depends": "anndataR",
+      "container": "ghcr.io/kevinrue/sceLI:devel",
+      "command": ["Rscript", "-e", "BiocJobs::execJob(\"sceLI\", \"choose-rna-hvgs-se\")"],
+      "cli_command": ["sceLI", "choose-rna-hvgs-se"]
+    },
+    {
+      "name": "cluster-graph-se",
+      "title": "Cluster cells using a shared nearest neighbour graph",
+      "description": "Build a shared nearest neighbour graph from the PCA embedding of a SingleCellExperiment and identify communities with clusterGraph.se(). Write the updated object, including cluster assignments in the clusters column of colData, to an H5AD file. Save a scatterplot of a selected reduced dimension entry, coloured by cluster label, as a PDF.\n",
+      "version": "0.1.0",
+      "script": "scripts/cluster-graph-se.R",
+      "inputs": [
+        {
+          "name": "infile",
+          "format": "h5ad",
+          "label": "Input SingleCellExperiment",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outfile",
+          "format": "h5ad",
+          "label": "SingleCellExperiment with cluster assignments"
+        },
+        {
+          "name": "plot_clusters",
+          "format": "pdf",
+          "label": "Cluster scatterplot"
+        }
+      ],
+      "options": [
+        {
+          "name": "neighbours",
+          "type": "integer",
+          "label": "Number of neighbours",
+          "required": false,
+          "default": 10
+        },
+        {
+          "name": "method",
+          "type": "choice",
+          "label": "Community detection method",
+          "required": false,
+          "default": "multilevel",
+          "choices": ["multilevel", "leiden", "walktrap"]
+        },
+        {
+          "name": "resolution",
+          "type": "float",
+          "label": "Clustering resolution",
+          "required": false,
+          "default": 1
+        },
+        {
+          "name": "plot_reduced_dim",
+          "type": "string",
+          "label": "Reduced dimension entry to plot",
+          "required": false,
+          "default": "PCA"
+        },
+        {
+          "name": "plot_width",
+          "type": "float",
+          "label": "Plot width (inches)",
+          "required": false,
+          "default": 7
+        },
+        {
+          "name": "plot_height",
+          "type": "float",
+          "label": "Plot height (inches)",
+          "required": false,
+          "default": 5
+        },
+        {
+          "name": "point_size",
+          "type": "float",
+          "label": "Point size",
+          "required": false,
+          "default": 1
+        }
+      ],
+      "resources": {
+        "cpus": 1,
+        "memory_gb": 4,
+        "disk_gb": 10
+      },
+      "depends": ["anndataR", "ggplot2"],
+      "container": "ghcr.io/kevinrue/sceLI:devel",
+      "command": ["Rscript", "-e", "BiocJobs::execJob(\"sceLI\", \"cluster-graph-se\")"],
+      "cli_command": ["sceLI", "cluster-graph-se"]
+    },
+    {
+      "name": "normalize-rna-counts-se",
+      "title": "normalize-rna-counts-se",
+      "description": "Longer description of what this job computes, shown to users of the generated wrappers. Two to four sentences.\n",
+      "version": "0.1.0",
+      "script": "scripts/normalize-rna-counts-se.R",
+      "inputs": [
+        {
+          "name": "infile",
+          "format": "h5ad",
+          "label": "Short UI label",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outfile",
+          "format": "h5ad",
+          "label": "Short UI label"
+        }
+      ],
+      "options": [],
+      "resources": {
+        "cpus": 1,
+        "memory_gb": 4,
+        "disk_gb": 10
+      },
+      "depends": "anndataR",
+      "container": "ghcr.io/kevinrue/sceLI:devel",
+      "command": ["Rscript", "-e", "BiocJobs::execJob(\"sceLI\", \"normalize-rna-counts-se\")"],
+      "cli_command": ["sceLI", "normalize-rna-counts-se"]
+    },
+    {
+      "name": "plot-coldata",
+      "title": "Plot column metadata",
+      "description": "Plot column-level (i.e., cell) metadata in an SingleCellExperiment object, stored in an H5AD file.\n",
+      "version": "0.1.0",
+      "script": "scripts/plot-coldata.R",
+      "inputs": [
+        {
+          "name": "infile",
+          "format": "h5ad",
+          "label": "Short UI label",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outfile",
+          "format": "pdf",
+          "label": "Short UI label"
+        }
+      ],
+      "options": [
+        {
+          "name": "y_column",
+          "type": "string",
+          "label": "Name of metadata column to plot on the Y-axis",
+          "required": true
+        },
+        {
+          "name": "width",
+          "type": "float",
+          "label": "Plot width (inches)",
+          "required": false,
+          "default": 3
+        },
+        {
+          "name": "height",
+          "type": "float",
+          "label": "Plot height (inches)",
+          "required": false,
+          "default": 5
+        }
+      ],
+      "resources": {
+        "cpus": 1,
+        "memory_gb": 4,
+        "disk_gb": 10
+      },
+      "depends": "anndataR",
+      "container": "ghcr.io/kevinrue/sceLI:devel",
+      "command": ["Rscript", "-e", "BiocJobs::execJob(\"sceLI\", \"plot-coldata\")"],
+      "cli_command": ["sceLI", "plot-coldata"]
+    },
+    {
+      "name": "read-10x-counts-h5",
+      "title": "Read 10X Counts (HDF5)",
+      "description": "Creates a SingleCellExperiment from the CellRanger HDF5 file format for 10X Genomics data, saved in H5AD format.\n",
+      "version": "1.0.0",
+      "script": "scripts/read-10x-counts-h5.R",
+      "inputs": [
+        {
+          "name": "infile",
+          "format": "h5",
+          "label": "HDF5 file",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outfile",
+          "format": "h5ad",
+          "label": "H5AD file"
+        }
+      ],
+      "options": [
+        {
+          "name": "sample_name",
+          "type": "string",
+          "label": "Sample name",
+          "required": true
+        }
+      ],
+      "resources": {
+        "cpus": 1,
+        "memory_gb": 4,
+        "disk_gb": 10
+      },
+      "depends": ["anndataR", "BiocJobs", "DropletUtils"],
+      "container": "ghcr.io/kevinrue/sceli:devel",
+      "command": ["Rscript", "-e", "BiocJobs::execJob(\"sceLI\", \"read-10x-counts-h5\")"],
+      "cli_command": ["sceLI", "read-10x-counts-h5"]
+    },
+    {
+      "name": "read-10x-counts-mtx",
+      "title": "Read 10X Counts (MTX)",
+      "description": "Creates a SingleCellExperiment from the CellRanger Matrix Market file format files for 10X Genomics data, saved in H5AD format.\n",
+      "version": "1.0.0",
+      "script": "scripts/read-10x-counts-mtx.R",
+      "inputs": [
+        {
+          "name": "matrix_file",
+          "format": "txt",
+          "label": "Raw count matrix",
+          "required": true
+        },
+        {
+          "name": "barcodes_file",
+          "format": "tsv",
+          "label": "Cell barcodes",
+          "required": true
+        },
+        {
+          "name": "features_file",
+          "format": "tsv",
+          "label": "Feature annotations",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outfile",
+          "format": "h5",
+          "label": "H5AD file"
+        }
+      ],
+      "options": [
+        {
+          "name": "sample_name",
+          "type": "string",
+          "label": "Sample name",
+          "required": true
+        }
+      ],
+      "resources": {
+        "cpus": 1,
+        "memory_gb": 4,
+        "disk_gb": 10
+      },
+      "depends": ["anndataR", "BiocJobs", "DropletUtils"],
+      "container": "ghcr.io/kevinrue/sceli:devel",
+      "command": ["Rscript", "-e", "BiocJobs::execJob(\"sceLI\", \"read-10x-counts-mtx\")"],
+      "cli_command": ["sceLI", "read-10x-counts-mtx"]
+    },
+    {
+      "name": "rna-qc",
+      "title": "RNA Quality Control",
+      "description": "Computes per-cell RNA quality-control metrics using scrapper::quickRnaQc.se(). Mitochondrial genes are identified from their feature-name prefix. Suggested QC thresholds are calculated using median absolute deviations and a logical keep indicator is added to the cell metadata. Cells are not removed from the input object.\n",
+      "version": "1.0.0",
+      "script": "scripts/rna-qc.R",
+      "inputs": [
+        {
+          "name": "infile",
+          "format": "h5ad",
+          "label": "SingleCellExperiment",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outfile",
+          "format": "h5ad",
+          "label": "SingleCellExperiment with QC metrics"
+        },
+        {
+          "name": "qc_table",
+          "format": "tsv",
+          "label": "Per-cell QC metrics"
+        }
+      ],
+      "options": [
+        {
+          "name": "mitochondrial_prefix",
+          "type": "string",
+          "label": "Mitochondrial gene prefix",
+          "required": false,
+          "default": "MT-"
+        },
+        {
+          "name": "num_mads",
+          "type": "float",
+          "label": "Number of MADs",
+          "required": false,
+          "default": 3
+        }
+      ],
+      "resources": {
+        "cpus": 1,
+        "memory_gb": 4,
+        "disk_gb": 10
+      },
+      "depends": "anndataR",
+      "container": "ghcr.io/kevinrue/sceLI:devel",
+      "command": ["Rscript", "-e", "BiocJobs::execJob(\"sceLI\", \"rna-qc\")"],
+      "cli_command": ["sceLI", "rna-qc"]
+    },
+    {
+      "name": "run-pca-se",
+      "title": "run-pca-se",
+      "description": "Longer description of what this job computes, shown to users of the generated wrappers. Two to four sentences.\n",
+      "version": "0.1.0",
+      "script": "scripts/run-pca-se.R",
+      "inputs": [
+        {
+          "name": "infile",
+          "format": "h5ad",
+          "label": "Short UI label",
+          "required": true
+        },
+        {
+          "name": "features",
+          "format": "txt",
+          "label": "Short UI label",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outfile",
+          "format": "h5ad",
+          "label": "Short UI label"
+        },
+        {
+          "name": "plot_var_explained",
+          "format": "pdf",
+          "label": "Short UI label"
+        }
+      ],
+      "options": [
+        {
+          "name": "n_pcs",
+          "type": "float",
+          "label": "Number of PCs to retain",
+          "required": false,
+          "default": 25
+        },
+        {
+          "name": "plot_var_width",
+          "type": "float",
+          "label": "Plot width (inches)",
+          "required": false,
+          "default": 7
+        },
+        {
+          "name": "plot_var_height",
+          "type": "float",
+          "label": "Plot height (inches)",
+          "required": false,
+          "default": 5
+        }
+      ],
+      "resources": {
+        "cpus": 1,
+        "memory_gb": 4,
+        "disk_gb": 10
+      },
+      "depends": ["anndataR", "ggplot2"],
+      "container": "ghcr.io/kevinrue/sceLI:devel",
+      "command": ["Rscript", "-e", "BiocJobs::execJob(\"sceLI\", \"run-pca-se\")"],
+      "cli_command": ["sceLI", "run-pca-se"]
+    },
+    {
+      "name": "run-umap-se",
+      "title": "run-umap-se",
+      "description": "Compute a two-dimensional UMAP embedding from the PCA reduced dimensions of a SingleCellExperiment using runUmap.se(), with a configurable number of neighbours (15 by default). Write the updated object, including the UMAP coordinates, to an H5AD file. Save a scatterplot of the UMAP coordinates as a PDF.\n",
+      "version": "0.1.0",
+      "script": "scripts/run-umap-se.R",
+      "inputs": [
+        {
+          "name": "infile",
+          "format": "h5ad",
+          "label": "Input SingleCellExperiment",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outfile",
+          "format": "h5ad",
+          "label": "SingleCellExperiment with UMAP coordinates"
+        },
+        {
+          "name": "plot_umap",
+          "format": "pdf",
+          "label": "UMAP scatterplot"
+        }
+      ],
+      "options": [
+        {
+          "name": "neighbours",
+          "type": "integer",
+          "label": "Number of neighbours",
+          "required": false,
+          "default": 15
+        },
+        {
+          "name": "plot_width",
+          "type": "float",
+          "label": "Plot width (inches)",
+          "required": false,
+          "default": 7
+        },
+        {
+          "name": "plot_height",
+          "type": "float",
+          "label": "Plot height (inches)",
+          "required": false,
+          "default": 5
+        },
+        {
+          "name": "point_size",
+          "type": "float",
+          "label": "Point size (mm)",
+          "required": false,
+          "default": 1
+        }
+      ],
+      "resources": {
+        "cpus": 1,
+        "memory_gb": 4,
+        "disk_gb": 10
+      },
+      "depends": ["anndataR", "ggplot2"],
+      "container": "ghcr.io/kevinrue/sceLI:devel",
+      "command": ["Rscript", "-e", "BiocJobs::execJob(\"sceLI\", \"run-umap-se\")"],
+      "cli_command": ["sceLI", "run-umap-se"]
+    },
+    {
+      "name": "sce-filter-cell-qc",
+      "title": "Filter cells by quality control thresholds",
+      "description": "Filter cells in a SingleCellExperiment object stored in an H5AD file using optional thresholds for UMI counts, detected features and mitochondrial proportion.\n",
+      "version": "0.1.0",
+      "script": "scripts/sce-filter-cell-qc.R",
+      "inputs": [
+        {
+          "name": "infile",
+          "format": "h5ad",
+          "label": "Input H5AD file",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outfile",
+          "format": "h5ad",
+          "label": "Output H5AD file"
+        }
+      ],
+      "options": [
+        {
+          "name": "min_umi",
+          "type": "integer",
+          "label": "Minimum UMI count",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "max_umi",
+          "type": "integer",
+          "label": "Maximum UMI count",
+          "required": false
+        },
+        {
+          "name": "min_features",
+          "type": "integer",
+          "label": "Minimum detected features",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "max_features",
+          "type": "integer",
+          "label": "Maximum detected features",
+          "required": false
+        },
+        {
+          "name": "min_mt",
+          "type": "float",
+          "label": "Minimum mitochondrial proportion",
+          "required": false
+        },
+        {
+          "name": "max_mt",
+          "type": "float",
+          "label": "Maximum mitochondrial proportion",
+          "required": false
+        }
+      ],
+      "resources": {
+        "cpus": 1,
+        "memory_gb": 4,
+        "disk_gb": 10
+      },
+      "depends": ["anndataR", "rhdf5"],
+      "container": "bioconductor/bioconductor_docker:RELEASE_3_24",
+      "command": ["Rscript", "-e", "BiocJobs::execJob(\"sceLI\", \"sce-filter-cell-qc\")"],
+      "cli_command": ["sceLI", "sce-filter-cell-qc"]
+    }
+  ]
+}

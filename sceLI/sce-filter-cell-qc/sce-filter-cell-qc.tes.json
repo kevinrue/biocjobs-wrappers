@@ -1,0 +1,55 @@
+{
+  "name": "sceLI/sce-filter-cell-qc",
+  "description": "Filter cells in a SingleCellExperiment object stored in an H5AD file using optional thresholds for UMI counts, detected features and mitochondrial proportion.\n",
+  "inputs": [
+    {
+      "name": "infile",
+      "description": "Input H5AD file",
+      "url": "{{inputs.infile.url}}",
+      "path": "/tmp/biocjob/inputs/infile.h5ad",
+      "type": "FILE"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "outfile",
+      "description": "Output H5AD file",
+      "url": "{{outputs.outfile.url}}",
+      "path": "/tmp/biocjob/outputs/outfile.h5ad",
+      "type": "FILE"
+    }
+  ],
+  "resources": {
+    "cpu_cores": 1,
+    "ram_gb": 4,
+    "disk_gb": 10
+  },
+  "executors": [
+    {
+      "image": "ghcr.io/kevinrue/sceli@sha256:64e9bf94f6b3e9463f6583bc7b3ce117ce8b34dfbc12ae9977ee017a3d82024a",
+      "command": [
+        "Rscript",
+        "-e",
+        "BiocJobs::execJob(\"sceLI\", \"sce-filter-cell-qc\")",
+        "--infile",
+        "/tmp/biocjob/inputs/infile.h5ad",
+        "--outfile",
+        "/tmp/biocjob/outputs/outfile.h5ad",
+        "--min_umi",
+        "0",
+        "--min_features",
+        "0"
+      ],
+      "workdir": "/tmp/biocjob"
+    }
+  ],
+  "volumes": [
+    "/tmp/biocjob"
+  ],
+  "tags": {
+    "biocjobs.package": "sceLI",
+    "biocjobs.job": "sce-filter-cell-qc",
+    "biocjobs.spec": "1.0",
+    "biocjobs.template": "true"
+  }
+}

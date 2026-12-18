@@ -1,0 +1,71 @@
+{
+  "name": "sceLI/read-10x-counts-mtx",
+  "description": "Creates a SingleCellExperiment from the CellRanger Matrix Market file format files for 10X Genomics data, saved in H5AD format.\n",
+  "inputs": [
+    {
+      "name": "matrix_file",
+      "description": "Raw count matrix",
+      "url": "{{inputs.matrix_file.url}}",
+      "path": "/tmp/biocjob/inputs/matrix_file.txt",
+      "type": "FILE"
+    },
+    {
+      "name": "barcodes_file",
+      "description": "Cell barcodes",
+      "url": "{{inputs.barcodes_file.url}}",
+      "path": "/tmp/biocjob/inputs/barcodes_file.tsv",
+      "type": "FILE"
+    },
+    {
+      "name": "features_file",
+      "description": "Feature annotations",
+      "url": "{{inputs.features_file.url}}",
+      "path": "/tmp/biocjob/inputs/features_file.tsv",
+      "type": "FILE"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "outfile",
+      "description": "H5AD file",
+      "url": "{{outputs.outfile.url}}",
+      "path": "/tmp/biocjob/outputs/outfile.h5",
+      "type": "FILE"
+    }
+  ],
+  "resources": {
+    "cpu_cores": 1,
+    "ram_gb": 4,
+    "disk_gb": 10
+  },
+  "executors": [
+    {
+      "image": "ghcr.io/kevinrue/sceli@sha256:64e9bf94f6b3e9463f6583bc7b3ce117ce8b34dfbc12ae9977ee017a3d82024a",
+      "command": [
+        "Rscript",
+        "-e",
+        "BiocJobs::execJob(\"sceLI\", \"read-10x-counts-mtx\")",
+        "--matrix_file",
+        "/tmp/biocjob/inputs/matrix_file.txt",
+        "--barcodes_file",
+        "/tmp/biocjob/inputs/barcodes_file.tsv",
+        "--features_file",
+        "/tmp/biocjob/inputs/features_file.tsv",
+        "--outfile",
+        "/tmp/biocjob/outputs/outfile.h5",
+        "--sample_name",
+        "{{options.sample_name}}"
+      ],
+      "workdir": "/tmp/biocjob"
+    }
+  ],
+  "volumes": [
+    "/tmp/biocjob"
+  ],
+  "tags": {
+    "biocjobs.package": "sceLI",
+    "biocjobs.job": "read-10x-counts-mtx",
+    "biocjobs.spec": "1.0",
+    "biocjobs.template": "true"
+  }
+}

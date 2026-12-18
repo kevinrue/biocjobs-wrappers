@@ -1,0 +1,75 @@
+{
+  "name": "sceLI/run-pca-se",
+  "description": "Longer description of what this job computes, shown to users of the generated wrappers. Two to four sentences.\n",
+  "inputs": [
+    {
+      "name": "infile",
+      "description": "Short UI label",
+      "url": "{{inputs.infile.url}}",
+      "path": "/tmp/biocjob/inputs/infile.h5ad",
+      "type": "FILE"
+    },
+    {
+      "name": "features",
+      "description": "Short UI label",
+      "url": "{{inputs.features.url}}",
+      "path": "/tmp/biocjob/inputs/features.txt",
+      "type": "FILE"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "outfile",
+      "description": "Short UI label",
+      "url": "{{outputs.outfile.url}}",
+      "path": "/tmp/biocjob/outputs/outfile.h5ad",
+      "type": "FILE"
+    },
+    {
+      "name": "plot_var_explained",
+      "description": "Short UI label",
+      "url": "{{outputs.plot_var_explained.url}}",
+      "path": "/tmp/biocjob/outputs/plot_var_explained.pdf",
+      "type": "FILE"
+    }
+  ],
+  "resources": {
+    "cpu_cores": 1,
+    "ram_gb": 4,
+    "disk_gb": 10
+  },
+  "executors": [
+    {
+      "image": "ghcr.io/kevinrue/sceli@sha256:64e9bf94f6b3e9463f6583bc7b3ce117ce8b34dfbc12ae9977ee017a3d82024a",
+      "command": [
+        "Rscript",
+        "-e",
+        "BiocJobs::execJob(\"sceLI\", \"run-pca-se\")",
+        "--infile",
+        "/tmp/biocjob/inputs/infile.h5ad",
+        "--features",
+        "/tmp/biocjob/inputs/features.txt",
+        "--outfile",
+        "/tmp/biocjob/outputs/outfile.h5ad",
+        "--plot_var_explained",
+        "/tmp/biocjob/outputs/plot_var_explained.pdf",
+        "--n_pcs",
+        "25",
+        "--plot_var_width",
+        "7",
+        "--plot_var_height",
+        "5"
+      ],
+      "workdir": "/tmp/biocjob"
+    }
+  ],
+  "volumes": [
+    "/tmp/biocjob"
+  ],
+  "tags": {
+    "biocjobs.package": "sceLI",
+    "biocjobs.job": "run-pca-se",
+    "biocjobs.spec": "1.0",
+    "biocjobs.template": "true"
+  }
+}

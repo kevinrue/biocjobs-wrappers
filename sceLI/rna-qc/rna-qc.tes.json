@@ -1,0 +1,64 @@
+{
+  "name": "sceLI/rna-qc",
+  "description": "Computes per-cell RNA quality-control metrics using scrapper::quickRnaQc.se(). Mitochondrial genes are identified from their feature-name prefix. Suggested QC thresholds are calculated using median absolute deviations and a logical keep indicator is added to the cell metadata. Cells are not removed from the input object.\n",
+  "inputs": [
+    {
+      "name": "infile",
+      "description": "SingleCellExperiment",
+      "url": "{{inputs.infile.url}}",
+      "path": "/tmp/biocjob/inputs/infile.h5ad",
+      "type": "FILE"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "outfile",
+      "description": "SingleCellExperiment with QC metrics",
+      "url": "{{outputs.outfile.url}}",
+      "path": "/tmp/biocjob/outputs/outfile.h5ad",
+      "type": "FILE"
+    },
+    {
+      "name": "qc_table",
+      "description": "Per-cell QC metrics",
+      "url": "{{outputs.qc_table.url}}",
+      "path": "/tmp/biocjob/outputs/qc_table.tsv",
+      "type": "FILE"
+    }
+  ],
+  "resources": {
+    "cpu_cores": 1,
+    "ram_gb": 4,
+    "disk_gb": 10
+  },
+  "executors": [
+    {
+      "image": "ghcr.io/kevinrue/sceli@sha256:64e9bf94f6b3e9463f6583bc7b3ce117ce8b34dfbc12ae9977ee017a3d82024a",
+      "command": [
+        "Rscript",
+        "-e",
+        "BiocJobs::execJob(\"sceLI\", \"rna-qc\")",
+        "--infile",
+        "/tmp/biocjob/inputs/infile.h5ad",
+        "--outfile",
+        "/tmp/biocjob/outputs/outfile.h5ad",
+        "--qc_table",
+        "/tmp/biocjob/outputs/qc_table.tsv",
+        "--mitochondrial_prefix",
+        "MT-",
+        "--num_mads",
+        "3"
+      ],
+      "workdir": "/tmp/biocjob"
+    }
+  ],
+  "volumes": [
+    "/tmp/biocjob"
+  ],
+  "tags": {
+    "biocjobs.package": "sceLI",
+    "biocjobs.job": "rna-qc",
+    "biocjobs.spec": "1.0",
+    "biocjobs.template": "true"
+  }
+}

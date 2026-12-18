@@ -1,0 +1,53 @@
+{
+  "name": "sceLI/read-10x-counts-h5",
+  "description": "Creates a SingleCellExperiment from the CellRanger HDF5 file format for 10X Genomics data, saved in H5AD format.\n",
+  "inputs": [
+    {
+      "name": "infile",
+      "description": "HDF5 file",
+      "url": "{{inputs.infile.url}}",
+      "path": "/tmp/biocjob/inputs/infile.h5",
+      "type": "FILE"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "outfile",
+      "description": "H5AD file",
+      "url": "{{outputs.outfile.url}}",
+      "path": "/tmp/biocjob/outputs/outfile.h5ad",
+      "type": "FILE"
+    }
+  ],
+  "resources": {
+    "cpu_cores": 1,
+    "ram_gb": 4,
+    "disk_gb": 10
+  },
+  "executors": [
+    {
+      "image": "ghcr.io/kevinrue/sceli@sha256:64e9bf94f6b3e9463f6583bc7b3ce117ce8b34dfbc12ae9977ee017a3d82024a",
+      "command": [
+        "Rscript",
+        "-e",
+        "BiocJobs::execJob(\"sceLI\", \"read-10x-counts-h5\")",
+        "--infile",
+        "/tmp/biocjob/inputs/infile.h5",
+        "--outfile",
+        "/tmp/biocjob/outputs/outfile.h5ad",
+        "--sample_name",
+        "{{options.sample_name}}"
+      ],
+      "workdir": "/tmp/biocjob"
+    }
+  ],
+  "volumes": [
+    "/tmp/biocjob"
+  ],
+  "tags": {
+    "biocjobs.package": "sceLI",
+    "biocjobs.job": "read-10x-counts-h5",
+    "biocjobs.spec": "1.0",
+    "biocjobs.template": "true"
+  }
+}

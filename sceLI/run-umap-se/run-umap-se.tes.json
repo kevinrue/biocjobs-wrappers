@@ -1,0 +1,68 @@
+{
+  "name": "sceLI/run-umap-se",
+  "description": "Compute a two-dimensional UMAP embedding from the PCA reduced dimensions of a SingleCellExperiment using runUmap.se(), with a configurable number of neighbours (15 by default). Write the updated object, including the UMAP coordinates, to an H5AD file. Save a scatterplot of the UMAP coordinates as a PDF.\n",
+  "inputs": [
+    {
+      "name": "infile",
+      "description": "Input SingleCellExperiment",
+      "url": "{{inputs.infile.url}}",
+      "path": "/tmp/biocjob/inputs/infile.h5ad",
+      "type": "FILE"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "outfile",
+      "description": "SingleCellExperiment with UMAP coordinates",
+      "url": "{{outputs.outfile.url}}",
+      "path": "/tmp/biocjob/outputs/outfile.h5ad",
+      "type": "FILE"
+    },
+    {
+      "name": "plot_umap",
+      "description": "UMAP scatterplot",
+      "url": "{{outputs.plot_umap.url}}",
+      "path": "/tmp/biocjob/outputs/plot_umap.pdf",
+      "type": "FILE"
+    }
+  ],
+  "resources": {
+    "cpu_cores": 1,
+    "ram_gb": 4,
+    "disk_gb": 10
+  },
+  "executors": [
+    {
+      "image": "ghcr.io/kevinrue/sceli@sha256:64e9bf94f6b3e9463f6583bc7b3ce117ce8b34dfbc12ae9977ee017a3d82024a",
+      "command": [
+        "Rscript",
+        "-e",
+        "BiocJobs::execJob(\"sceLI\", \"run-umap-se\")",
+        "--infile",
+        "/tmp/biocjob/inputs/infile.h5ad",
+        "--outfile",
+        "/tmp/biocjob/outputs/outfile.h5ad",
+        "--plot_umap",
+        "/tmp/biocjob/outputs/plot_umap.pdf",
+        "--neighbours",
+        "15",
+        "--plot_width",
+        "7",
+        "--plot_height",
+        "5",
+        "--point_size",
+        "1"
+      ],
+      "workdir": "/tmp/biocjob"
+    }
+  ],
+  "volumes": [
+    "/tmp/biocjob"
+  ],
+  "tags": {
+    "biocjobs.package": "sceLI",
+    "biocjobs.job": "run-umap-se",
+    "biocjobs.spec": "1.0",
+    "biocjobs.template": "true"
+  }
+}
